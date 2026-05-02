@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Keyword Factory SERP Sync",
+  "version": "1.0.0",
+  "description": "Read Google SERP titles and related searches, then sync them to the local keyword factory.",
+  "permissions": ["activeTab", "tabs"],
+  "action": {
+    "default_title": "Keyword Factory SERP Sync",
+    "default_popup": "popup.html"
+  },
+  "host_permissions": [
+    "https://google.com/*",
+    "https://www.google.com/*",
+    "https://google.com.hk/*",
+    "https://www.google.com.hk/*",
+    "https://google.co.uk/*",
+    "https://www.google.co.uk/*",
+    "https://google.co.jp/*",
+    "https://www.google.co.jp/*",
+    "https://google.ca/*",
+    "https://www.google.ca/*",
+    "https://google.com.au/*",
+    "https://www.google.com.au/*",
+    "http://localhost:3001/*",
+    "http://127.0.0.1:3001/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://google.com/search*",
+        "https://www.google.com/search*",
+        "https://google.com.hk/search*",
+        "https://www.google.com.hk/search*",
+        "https://google.co.uk/search*",
+        "https://www.google.co.uk/search*",
+        "https://google.co.jp/search*",
+        "https://www.google.co.jp/search*",
+        "https://google.ca/search*",
+        "https://www.google.ca/search*",
+        "https://google.com.au/search*",
+        "https://www.google.com.au/search*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
